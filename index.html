@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CineMood — карта сайта</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Manrope:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div><h1>CineMood: карта сайта</h1><p></p></div>
+    <div class="ctl">
+      <div class="seg" role="group" aria-label="Режим просмотра">
+        <button type="button" data-m="d" aria-pressed="true">🖥 ПК</button>
+        <button type="button" data-m="m" aria-pressed="false">📱 Смартфон</button>
+      </div>
+      <button class="th" id="th" type="button">Тема</button>
+    </div>
+  </header>
+
+  <div class="stage">
+  <div class="frame d" id="frame">
+    <div class="chrome"><span class="dots"><i></i><i></i><i></i></span><span class="url">https://cinemood.kg — Карта сайта</span><span class="size" id="size">1200px • Десктоп</span></div>
+    <div class="notch"></div>
+    <div class="screen">
+
+      <div class="topnav only-d"><span class="logo">🎬 CineMood</span>
+        <nav><span>Подбор</span><span>Каталог</span><span>Подборки</span><span>Вместе</span><span>Блог</span><span>О проекте</span></nav>
+        <span class="pill">Kinosha ИИ</span></div>
+      <div class="topbar only-m"><span class="logo">🎬 CineMood</span><span class="burger" aria-hidden="true">☰</span></div>
+
+      <h2 style="margin-top:0">Целевая аудитория</h2>
+      <div class="g c4 aud">
+        <div class="card"><span class="tag">Аудитория 1</span><h3>Не знают, что смотреть</h3><p>Выбирают фильм по настроению за 30 секунд.</p></div>
+        <div class="card"><span class="tag">Аудитория 2</span><h3>Киноманы</h3><p>Списки, оценки, нишевое кино и подборки.</p></div>
+        <div class="card"><span class="tag">Аудитория 3</span><h3>Пары и компании</h3><p>Общий фильм без споров, голосование по ссылке.</p></div>
+        <div class="card"><span class="tag">Аудитория 4</span><h3>Студенты и школьники</h3><p>Экранизации и кино для английского A2–C1.</p></div>
+      </div>
+
+      <h2>Иерархия разделов</h2>
+      <div class="root"><code>/</code><h3>Главная CineMood</h3><p>Кнопка «Подобрать по настроению», подборки, новинки, «Случайный фильм»</p></div>
+      <div class="stem"></div>
+      <div class="g c3">
+        <section class="sec" style="--c:#6A47F5"><div class="h"><h3>Подбор по настроению</h3><code>/mood</code></div><p class="go">Ядро сайта.</p><ul><li>6 настроений</li><li>Фильтры: длительность, жанр, год, язык</li><li class="only-d">Сетка карточек, фильтры слева</li><li class="only-m">Свайп-карточки, фильтры в шторке</li></ul><span class="where only-d">Верхнее меню</span><span class="where only-m">Нижняя вкладка</span></section>
+        <section class="sec" style="--c:#FF4D8D"><div class="h"><h3>Каталог фильмов</h3><code>/movies</code></div><p class="go">200+ фильмов.</p><ul><li>Поиск и фильтры без перезагрузки</li><li><code>/movies/:id</code> — карточка фильма</li></ul><span class="where only-d">Верхнее меню</span><span class="where only-m">Нижняя вкладка</span></section>
+        <section class="sec" style="--c:#2EF2C0"><div class="h"><h3>Подборки</h3><code>/collections</code></div><p class="go">Списки под повод.</p><ul><li>На дождливый вечер, с семьёй</li><li>Кино Центральной Азии</li><li>Для английского A2–C1</li></ul><span class="where only-d">Верхнее меню</span><span class="where only-m">Нижняя вкладка</span></section>
+        <section class="sec" style="--c:#FFB36B"><div class="h"><h3>Кино в компании</h3><code>/together</code></div><p class="go">Договориться о фильме.</p><ul><li>Каждый отмечает настроение</li><li>Голосование по ссылке</li></ul><span class="where only-d">Верхнее меню</span><span class="where only-m">Меню ☰</span></section>
+        <section class="sec" style="--c:#9EC5FF"><div class="h"><h3>Мой профиль</h3><code>/profile</code></div><p class="go">Личная коллекция.</p><ul><li>«Хочу посмотреть», «Просмотрено»</li><li>Оценки и дневник настроения</li></ul><span class="where only-d">Иконка в шапке</span><span class="where only-m">Нижняя вкладка</span></section>
+        <section class="sec" style="--c:#C8B3FF"><div class="h"><h3>Тест «Какой ты зритель?»</h3><code>/quiz</code></div><p class="go">Быстрый вход.</p><ul><li>5–7 вопросов</li><li>Карточка результата для шаринга</li></ul><span class="where only-d">Баннер на главной</span><span class="where only-m">Меню ☰</span></section>
+        <section class="sec" style="--c:#FF9ECF"><div class="h"><h3>Блог</h3><code>/blog</code></div><p class="go">Рецензии и подборки месяца.</p><ul><li>Что смотреть в этом месяце</li></ul><span class="where only-d">Верхнее меню</span><span class="where only-m">Меню ☰</span></section>
+        <section class="sec" style="--c:#8CF2C8"><div class="h"><h3>О проекте</h3><code>/about</code></div><p class="go">Контакты и источники данных.</p><ul><li>Миссия, TMDB, обратная связь</li></ul><span class="where only-d">Верхнее меню</span><span class="where only-m">Меню ☰</span></section>
+      </div>
+
+      <h2>ИИ-помощник</h2>
+      <div class="ai"><h3>Kinosha на каждой странице</h3>
+        <p class="only-d">Панель справа шириной около 380px: диалог идёт рядом с каталогом.</p>
+        <p class="only-m">Кнопка над нижней панелью, чат открывается на весь экран.</p>
+        <div class="chips"><span>Что посмотреть сегодня?</span><span>Фильм на двоих</span><span>Что-то короткое</span></div></div>
+
+      <h2>Что меняется между версиями</h2>
+      <div class="diff">
+        <div><b>Навигация</b><span class="only-d">Верхнее меню с 6 пунктами, профиль и помощник справа.</span><span class="only-m">Пять вкладок внизу: Главная, Подбор, Каталог, Подборки, Профиль. Остальное в меню ☰.</span></div>
+        <div><b>Выдача фильмов</b><span class="only-d">Сетка постеров 2:3, наведение показывает трейлер.</span><span class="only-m">Один постер на экран, свайп вправо — «хочу», влево — «не хочу».</span></div>
+        <div><b>Кино в компании</b><span class="only-d">Участники и голосование на одном экране.</span><span class="only-m">Ссылка для друзей отправляется в мессенджер одним нажатием.</span></div>
+      </div>
+
+      <h2>Пути пользователя</h2>
+      <div class="flow">
+        <div>Быстрый выбор: Главная → Подбор → Карточка → Трейлер</div>
+        <div>Помощник: любая страница → Чат Kinosha → Фильмы и кнопки разделов</div>
+        <div>Вечер с друзьями: Вместе → Настроения → Общий фильм → Голосование</div>
+        <div>Вернуться позже: Тест → Профиль → «Хочу посмотреть» → Дневник</div>
+      </div>
+
+      <div class="only-m fab"><span aria-hidden="true">🤖</span></div>
+      <div class="tabbar only-m"><span><em>🏠</em>Главная</span><span><em>🎭</em>Подбор</span><span><em>🎞️</em>Каталог</span><span><em>📚</em>Подборки</span><span><em>👤</em>Профиль</span></div>
+    </div>
+  </div>
+  </div>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
