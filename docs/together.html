@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Кино в компании - CineMood</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Manrope:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="css/app.css">
+<script src="js/theme.js"></script>
+</head>
+<body class="app" data-page="together">
+<div class="wrap">
+  <div class="screen">
+      <div class="topnav"><a class="logo" href="index.html">🎬 CineMood</a>
+        <nav class="only-d"><a href="mood.html">Погода</a><a href="movies.html">Кинотеатр</a><a href="together.html" aria-current="page">Вместе</a><a href="blog.html">Блог</a><a href="about.html">О проекте</a></nav>
+        <div class="ctl"><a class="ico only-d" href="profile.html" title="Мой профиль" aria-label="Мой профиль">👤</a><button class="ico" id="userBtn" type="button" title="Войти" aria-label="Войти">🔑</button><button class="ico" id="th" type="button" title="Сменить тему" aria-label="Сменить тему">🌓</button><button type="button" class="burger only-m" id="burger" aria-expanded="false" aria-label="Меню">☰</button></div></div>
+      <nav class="drop only-m" id="drop" hidden><a href="mood.html">Погода</a><a href="movies.html">Кинотеатр</a><a href="together.html" aria-current="page">Вместе</a><a href="blog.html">Блог</a><a href="about.html">О проекте</a><a href="quiz.html">Тест зрителя</a><a href="profile.html">Мой профиль</a></nav>
+      <main id="main"><noscript>Для работы сайта нужен JavaScript.</noscript></main>
+      <footer class="foot"><a href="quiz.html">Тест «Какой ты зритель?»</a> · <a href="time.html">Время сервера</a></footer>
+      <nav class="tabbar only-m"><a href="index.html"><em>🎞️</em>Кинотеатр</a><a href="mood.html"><em>🎭</em>Погода</a><a href="together.html" aria-current="page"><em>🍿</em>Вместе</a><a href="profile.html"><em>👤</em>Профиль</a></nav>
+    </div>
+</div>
+<script src="js/mockapi.js"></script>
+<script src="js/common.js"></script>
+<script src="js/player.js"></script>
+<script src="js/kinosha.js"></script>
+<script src="js/pages/together.js"></script>
+</body>
+</html>
