@@ -134,3 +134,123 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-vi
 .topnav .ico:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--sh)}
 .topnav .ctl{flex-wrap:nowrap;gap:8px}
 @media (max-width:760px){.topnav .pill{display:none}.topnav .logo{white-space:nowrap}}
+/* ===== CineMood Mobile Player Fix ===== */
+
+@media screen and (max-width: 560px) {
+
+  .cmp {
+    width: 100%;
+    max-width: 100%;
+    overflow: hidden;
+  }
+
+  .cmp-bar {
+    padding: 6px 7px 8px;
+    gap: 5px;
+  }
+
+  .cmp-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: nowrap;
+    gap: 4px;
+    min-width: 0;
+    width: 100%;
+  }
+
+  /* Progress bar */
+  .cmp-top {
+    width: 100%;
+  }
+
+  .cmp-seek {
+    min-width: 0;
+    width: 100%;
+    flex: 1;
+  }
+
+  /* Play button */
+  .cmp-play {
+    flex: 0 1 auto;
+    min-width: 0;
+    padding: 5px 7px;
+    font-size: 11px;
+    white-space: nowrap;
+  }
+
+  /* Control groups */
+  .cmp-grp {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    padding: 3px 4px;
+    min-width: 0;
+    flex-shrink: 1;
+  }
+
+  .cmp-b {
+    min-width: 29px;
+    padding: 4px 5px;
+    font-size: 11px;
+    border-radius: 8px;
+    white-space: nowrap;
+  }
+
+  /* Timer */
+  .cmp-time {
+    font-size: 10px;
+    white-space: nowrap;
+    flex-shrink: 1;
+  }
+
+  /* Hide volume on mobile */
+  .cmp-volbox {
+    display: none !important;
+  }
+
+  /* Remove empty spacer */
+  .cmp-sp {
+    display: none;
+  }
+
+  /* Speed and fullscreen */
+  .cmp-speed {
+    min-width: 34px;
+  }
+
+  .cmp-row > .cmp-grp:last-child {
+    flex-shrink: 0;
+  }
+
+  /* Big play button */
+  .cmp-big {
+    width: 58px;
+    height: 58px;
+    font-size: 23px;
+  }
+}
+
+/* Extra small screens */
+@media screen and (max-width: 380px) {
+
+  .cmp-play {
+    font-size: 10px;
+    padding: 4px 5px;
+  }
+
+  .cmp-b {
+    min-width: 25px;
+    padding: 3px 4px;
+    font-size: 10px;
+  }
+
+  .cmp-grp {
+    gap: 2px;
+    padding: 2px 3px;
+  }
+
+  .cmp-time {
+    font-size: 9px;
+  }
+}
