@@ -1,0 +1,136 @@
+/* Дополнения к style.css: только новые элементы, цвета и шрифты берутся из переменных сайта */
+a{color:inherit}
+[hidden]{display:none !important}
+
+/* Ссылки на карте сайта выглядят как прежний текст */
+.top h1 a,a.logo,.topnav a,.topbar a,.tabbar a,.sec h3 a,.chips a,.fab a{color:inherit;text-decoration:none}
+.topnav a.pill{color:var(--chipink)}
+.topnav nav a:hover,.topnav nav a[aria-current],.sec h3 a:hover,.chips a:hover{text-decoration:underline;text-underline-offset:4px}
+.tabbar a{display:grid;padding:2px 4px}.tabbar a[aria-current]{background:var(--chip);color:var(--chipink);border-radius:12px}
+button.pill,button.burger{font-family:inherit;cursor:pointer;border:0}
+button.burger{background:transparent;color:inherit;border:2px solid var(--line)}
+.drop{display:grid;gap:4px;border:2px solid var(--line);border-radius:14px;padding:10px 14px;background:var(--lil);color:var(--t);margin:-8px 0 18px;animation:drop .2s}
+.drop a{text-decoration:none;padding:4px 0}
+@keyframes drop{from{opacity:0;transform:translateY(-6px)}}
+.fab a,.fab button{width:48px;height:48px;border-radius:50%;background:#FF4D8D;border:2.5px solid var(--line);display:grid;place-items:center;font-size:22px;box-shadow:3px 3px 0 var(--sh);cursor:pointer;padding:0}
+
+/* Внутренние страницы: адаптивность по ширине экрана */
+.app .only-m{display:none}
+.foot{margin-top:24px;font-size:12px;text-align:center}
+@media (max-width:760px){
+  .app .only-d{display:none !important}
+  .app .only-m{display:flex}
+  .app .drop.only-m{display:grid}
+  .app .frame{overflow:visible;border-width:2.5px}
+  .app .chrome{display:none}
+  .app .screen{padding:12px;border-radius:16px;background:var(--scr)}
+  .app .wrap{padding:14px 10px 96px}
+  .app .tabbar{position:fixed;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom,0px));z-index:20}
+  .app .fab{position:fixed;right:16px;bottom:84px;z-index:20}
+}
+main h2{margin-top:20px}
+
+/* Формы и кнопки в стиле переключателя темы */
+.btn{font:inherit;font-weight:800;font-size:13px;display:inline-block;text-decoration:none;text-align:center;background:var(--yel);color:var(--t);border:2.5px solid var(--line);border-radius:12px;padding:7px 12px;cursor:pointer;box-shadow:3px 3px 0 var(--sh)}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--sh)}
+.btn.on,.btn[aria-pressed="true"],.btn[aria-selected="true"]{background:var(--chip);color:var(--chipink)}
+.field{display:grid;gap:3px;font-size:12px;font-weight:800;min-width:0}
+input,select,textarea{font:inherit;font-weight:600;color:var(--t);background:var(--panel);border:2.5px solid var(--line);border-radius:12px;padding:8px 10px;max-width:100%;min-width:0}
+textarea{resize:vertical;min-height:70px}
+input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #5B2EFF;outline-offset:2px}
+.bad{border-color:#E5484D !important;box-shadow:0 0 0 2px #E5484D}
+.err{color:#C4161C;font-size:12px;font-weight:800;min-height:1em}
+:root[data-theme="dark"] .err{color:#FF9EA1}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:end}
+.row>.grow{flex:1 1 200px}
+.stack{display:grid;gap:10px}
+.box{background:var(--panel);color:var(--t);border:2.5px solid var(--line);border-radius:16px;padding:14px;box-shadow:5px 5px 0 var(--c,var(--sh));min-width:0;overflow-wrap:anywhere}
+.box h3{font-size:15px;margin-bottom:6px}.box p{margin:4px 0}
+.box.p1{background:var(--p1)}.box.p2{background:var(--p2)}.box.p3{background:var(--p3)}.box.p4{background:var(--p4)}.box.yel{background:var(--yel)}
+.muted{opacity:.75;font-size:13px}
+
+/* Карточки фильмов: постер 2:3 */
+.movies{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.movie{display:flex;flex-direction:column;gap:6px;padding:10px;--c:var(--sh)}
+.movie img{width:100%;aspect-ratio:2/3;object-fit:cover;border:2px solid var(--line);border-radius:10px}
+.movie h3{font-size:13px;margin:0}.movie p{font-size:12px;margin:0}
+.movie .btn{margin-top:auto}
+.tag{margin-right:4px}
+
+/* Слайдер */
+.slider{display:grid;grid-template-columns:110px 1fr;gap:14px;align-items:center;min-height:200px}
+.slider img{width:100%;border:2px solid var(--line);border-radius:10px;aspect-ratio:2/3;object-fit:cover}
+.slider.fade{animation:drop .4s}
+.dotsnav{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center;margin-top:10px}
+.dotsnav button.dot{width:14px;height:14px;border-radius:50%;border:2px solid var(--line);background:var(--panel);padding:0;cursor:pointer}
+.dotsnav button.dot[aria-current="true"]{background:var(--chip)}
+
+/* Плеер */
+.player{position:relative;aspect-ratio:16/9;background:#000;border:2.5px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:5px 5px 0 var(--sh)}
+.player iframe,.player video{position:absolute;inset:0;width:100%;height:100%;border:0}
+.stars button{font-size:28px;background:none;border:0;padding:0 2px;cursor:pointer;color:var(--t);opacity:.35}
+.stars button.lit{color:#FFB300;opacity:1}
+
+/* FAQ-аккордеон */
+.faq button.q{font:inherit;font-weight:800;width:100%;text-align:left;background:none;border:0;color:inherit;cursor:pointer;padding:0}
+.faq .a{max-height:0;overflow:hidden;transition:max-height .3s;visibility:hidden}
+.faq .open .a{max-height:240px;visibility:visible}
+
+/* Стикеры */
+.sticker{background:var(--pc);color:#111;border:2.5px solid var(--line);border-radius:6px;padding:12px;box-shadow:4px 4px 0 var(--sh);transform:rotate(-1.5deg);overflow-wrap:anywhere}
+.sticker:nth-child(even){transform:rotate(1.5deg)}
+
+/* Модальное окно и чат Kinosha */
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);display:grid;place-items:center;padding:14px;z-index:50}
+.modal{width:min(380px,100%);max-height:100%;overflow:auto}
+.modal .x{float:right}
+.chat{position:fixed;right:20px;bottom:92px;width:min(380px,calc(100vw - 24px));height:min(560px,calc(100vh - 120px));z-index:40;display:flex;flex-direction:column;gap:10px;background:var(--yel);color:var(--t);border:2.5px solid var(--line);border-radius:20px;box-shadow:6px 6px 0 var(--sh);padding:14px}
+.chat[hidden]{display:none}
+.chat-fab{position:fixed;right:20px;bottom:20px;z-index:45;width:60px;height:60px;border-radius:50%;background:#FF4D8D;color:#fff;border:3px solid var(--line);display:grid;place-items:center;box-shadow:4px 4px 0 var(--sh);cursor:pointer;padding:0}
+.chat-fab:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--sh)}
+@media(max-width:700px){.chat-fab{right:14px;bottom:calc(84px + env(safe-area-inset-bottom,0px));width:54px;height:54px}.chat{right:10px;left:10px;width:auto;bottom:calc(150px + env(safe-area-inset-bottom,0px));height:min(520px,calc(100vh - 190px))}}
+.chat .log{flex:1;overflow:auto;display:flex;flex-direction:column;gap:8px;font-size:13px}
+.msg{border:2px solid var(--line);border-radius:14px;padding:8px 10px;background:var(--panel);max-width:92%;align-self:flex-start}
+.msg.me{align-self:flex-end;background:var(--chip);color:var(--chipink)}
+.msg a{display:block;font-weight:800}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--chip);color:var(--chipink);border-radius:12px;padding:8px 14px;font-size:13px;font-weight:800;z-index:60;max-width:90vw}
+.table{width:100%;border-collapse:collapse;font-size:13px}
+.table td{border-bottom:2px solid var(--line);padding:6px 4px}
+@media (prefers-reduced-motion:reduce){.drop,.slider.fade{animation:none}.faq .a{transition:none}}
+
+/* CineMood Player */
+.cmp{display:block}
+.cmp video{background:#000;object-fit:contain;cursor:pointer}
+.cmp-big{position:absolute;left:50%;top:50%;transform:translate(-50%,-60%);width:76px;height:76px;border-radius:50%;background:var(--yel);color:var(--t);border:3px solid var(--line);box-shadow:4px 4px 0 var(--sh);font-size:30px;cursor:pointer;padding:0 0 0 5px}
+.cmp-big[hidden],.cmp-msg[hidden]{display:none}
+.cmp-bar{position:absolute;left:0;right:0;bottom:0;display:flex;flex-direction:column;gap:8px;padding:10px 12px 12px;background:linear-gradient(transparent,rgba(17,17,17,.92) 35%);color:#fff}
+.cmp-row{display:flex;align-items:center;gap:10px}
+.cmp-top .cmp-seek{width:100%}
+.cmp-sp{flex:1}
+.cmp-grp{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.12);border-radius:14px;padding:4px 8px}
+.cmp-play{border-radius:99px;padding:8px 22px;font-size:15px;background:#fff;box-shadow:3px 3px 0 #FF4D8D}
+.cmp-speed{min-width:46px}
+.cmp-volbox{position:relative}
+.cmp-pop{position:absolute;right:-8px;bottom:44px;background:rgba(17,17,17,.95);border:2px solid #444;border-radius:12px;padding:10px 12px;display:none}
+.cmp-volbox:hover .cmp-pop,.cmp-volbox:focus-within .cmp-pop{display:block}
+.cmp-pop::after{content:'';position:absolute;left:0;right:0;bottom:-14px;height:14px}
+.cmp-b{background:var(--yel);color:#111;border:2px solid var(--line);border-radius:10px;padding:3px 9px;font:inherit;font-weight:800;font-size:13px;cursor:pointer;min-width:38px}
+.cmp-seek{flex:1 1 160px;min-width:100px;accent-color:#FF4D8D}
+.cmp-vol{width:110px;accent-color:#FF4D8D;display:block}
+.cmp-time{font-size:12px;font-weight:700;white-space:nowrap}
+.cmp-msg{position:absolute;inset:0 0 90px 0;display:flex;flex-direction:column;gap:10px;align-items:center;justify-content:center;text-align:center;padding:16px;background:rgba(17,17,17,.9);color:#fff;font-size:14px;overflow:auto}
+.cmp:fullscreen{border-radius:0;border:0}
+@media(max-width:560px){.cmp-volbox{display:none}.cmp-b{padding:3px 7px}.cmp-play{padding:6px 14px}.cmp-row{gap:6px}.cmp-grp{padding:3px 5px}}
+
+/* Без рамки браузера: контент по ширине страницы */
+.app .screen{background:none;padding:0}
+
+/* На всю ширину экрана */
+.app .wrap{max-width:none;padding-left:16px;padding-right:16px}
+
+/* Значки в фиолетовой панели */
+.topnav .ico{font:inherit;font-size:18px;line-height:1;display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;padding:0;cursor:pointer;color:#111;text-decoration:none;background:#FFE15A;border:2.5px solid var(--line);border-radius:12px;box-shadow:3px 3px 0 var(--sh)}
+.topnav .ico:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--sh)}
+.topnav .ico:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--sh)}
+.topnav .ctl{flex-wrap:nowrap;gap:8px}
+@media (max-width:760px){.topnav .pill{display:none}.topnav .logo{white-space:nowrap}}
