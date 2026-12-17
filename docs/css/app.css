@@ -134,3 +134,138 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-vi
 .topnav .ico:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--sh)}
 .topnav .ctl{flex-wrap:nowrap;gap:8px}
 @media (max-width:760px){.topnav .pill{display:none}.topnav .logo{white-space:nowrap}}
+/* =====================================
+   CineMood — Mobile Video Player FIX
+   ===================================== */
+
+@media screen and (max-width: 560px) {
+
+  .cmp {
+    width: 100%;
+    max-width: 100%;
+    overflow: hidden;
+  }
+
+  .cmp-bar {
+    padding: 8px 8px 12px;
+    gap: 7px;
+  }
+
+  /* Progress bar */
+  .cmp-row.cmp-top {
+    width: 100%;
+    gap: 0;
+  }
+
+  .cmp-seek {
+    width: 100%;
+    min-width: 0;
+    flex: 1;
+  }
+
+  /* Main control row */
+  .cmp-row:not(.cmp-top) {
+    display: grid;
+    grid-template-columns: 65px minmax(0, 1fr) 76px;
+    align-items: center;
+    gap: 4px;
+    width: 100%;
+    min-width: 0;
+  }
+
+  /* Play button */
+  .cmp-play {
+    width: 100%;
+    min-width: 0;
+    padding: 6px 2px;
+    font-size: 10px;
+    white-space: nowrap;
+    border-radius: 10px;
+  }
+
+  /* Control groups */
+  .cmp-grp {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    min-width: 0;
+    padding: 3px;
+    border-radius: 10px;
+  }
+
+  .cmp-b {
+    min-width: 0;
+    padding: 5px 4px;
+    font-size: 11px;
+    border-radius: 8px;
+    white-space: nowrap;
+  }
+
+  /* Back and forward */
+  .cmp-grp:first-of-type .cmp-b {
+    flex: 1;
+  }
+
+  /* Timer */
+  .cmp-time {
+    font-size: 9px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  /* Hide volume on phones */
+  .cmp-volbox {
+    display: none !important;
+  }
+
+  /* Remove empty space */
+  .cmp-sp {
+    display: none;
+  }
+
+  /* Speed and fullscreen */
+  .cmp-speed {
+    min-width: 30px;
+  }
+
+  .cmp-row:not(.cmp-top) > .cmp-grp:last-child {
+    gap: 3px;
+    padding: 3px;
+  }
+
+  /* Center play button */
+  .cmp-big {
+    width: 60px;
+    height: 60px;
+    font-size: 24px;
+  }
+
+}
+
+/* Very small phones */
+@media screen and (max-width: 380px) {
+
+  .cmp-row:not(.cmp-top) {
+    grid-template-columns: 57px minmax(0, 1fr) 68px;
+    gap: 3px;
+  }
+
+  .cmp-play {
+    font-size: 9px;
+  }
+
+  .cmp-b {
+    font-size: 10px;
+    padding: 4px 2px;
+  }
+
+  .cmp-time {
+    font-size: 8px;
+  }
+
+  .cmp-grp {
+    gap: 2px;
+  }
+
+}
