@@ -55,9 +55,27 @@ const MockApi = (() => {
   const needUser = db => { const u = user(db); if (!u) throw err(401, 'Сначала войдите или зарегистрируйтесь.'); return u; };
   const needAdmin = db => { const u = user(db); if (!u || !u.isAdmin) throw err(403, 'Доступно только администратору.'); return u; };
 
+  // Свои афиши: вставьте ссылку между кавычками. Пусто = картинка с archive.org
+  const POSTERS = {
+    'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQc36Xg40htuvTidoF_QnyKz0kzsS7YMp8F0IuX5mAbHw&s=10': '',
+    'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQz_DAdbGlOVFNeveh2FtpmSTsXiMvU81fMWjGgmcWkPQ&s=10': '',
+    'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTG2ROj5c3wf7AHVQEFH1bGvJ-YDCbJ6VxIjG9vhlbAEJCZZWGJmBtDqO4&s=10': '',
+    'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ470Vc1fAkRC24bMrOWhVdfi02x6qgw5LXrsJvGxOfS8koY7ncnBRV4zrw&s=10': '',
+    'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQaG0xMQVXDi_WF0fMlC2rxyl2K4mfzyvOekpH1GrqKnGMJk9aR1ErhtiQ&s=10': '',
+    'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSYSvIIimNp4--9zAajP8ZS1vM9FBS8ef1m0lu6uuDX8w&s=10': '',
+    'https://i.pinimg.com/originals/e7/a6/a0/e7a6a00c3b80701ec3b090c7edc09aa5.jpg': '',
+    'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/The_Lost_World_%281925%29_-_film_poster.jpg/960px-The_Lost_World_%281925%29_-_film_poster.jpg?utm_source=ru.wikipedia.org&utm_campaign=index&utm_content=thumbnail': '',
+    'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQTc7gU5hGGls8sk47qswdK3cf_gbIhvy0CqOHNaUl4ZWzk4trm2SJ0Ep_g&s=10': '',
+    'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSKGoO0XHq_omC8D2VQJ1U-kz7p6xWnA3sLNeEl10HZVg&s=10': '',
+    'https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Big_buck_bunny_poster_big.jpg/250px-Big_buck_bunny_poster_big.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail': '',
+    'https://upload.wikimedia.org/wikipedia/commons/8/8f/Sintel_poster.jpg?utm_source=ru.wikipedia.org&utm_campaign=index&utm_content=original': '',
+    'https://avatars.mds.yandex.net/get-kinopoisk-image/1900788/f0cb62b0-6d5b-4e10-a856-6802dc452dca/576x': '',
+    'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ4n-MpWdR_DsDuLL6PacXMcg6OfUc5HyffUeLHwsEQ7KTVmYedpivuskk&s=10': '',
+  };
+
   function toJSON(db, m) {
     const stars = db.ratings.filter(r => r.movieId === m.id).map(r => r.stars);
-    return { ...m, genres: m.genres.split(','), tags: m.tags ? m.tags.split(',') : [], poster: m.poster || poster(m),
+    return { ...m, genres: m.genres.split(','), tags: m.tags ? m.tags.split(',') : [], poster: POSTERS[m.videoId] || m.poster || (m.source === 'archive' ? `https://archive.org/services/img/${m.videoId}` : poster(m)),
       rating: stars.length ? +(stars.reduce((a, b) => a + b, 0) / stars.length).toFixed(1) : 0, votes: stars.length };
   }
   function findMovie(db, id) { const m = db.movies.find(x => x.id === Number(id)); if (!m) throw err(404, 'Фильм не найден.'); return m; }
